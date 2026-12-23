@@ -58,7 +58,13 @@ int main() {
     cout << "Proceed ? y/n : ";
     char userinput;
     if (scanf("%c", &userinput) == 1 && userinput == 'y') {
-        // remove files then folders
+        error_code ec;
+        for (const auto & file : files_to_delete) {
+            fs::remove(file, ec);
+        }
+        for (const auto & folder : folders_to_delete) {
+            fs::remove(folder, ec);
+        }
     } else {
         cout << "User aborted, exiting program...";
     }
